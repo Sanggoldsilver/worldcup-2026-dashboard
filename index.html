@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 - 실시간 분석 & 일정 대시보드</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-trophy trophy-icon"></i>
+                <span class="logo-text">WORLD CUP <span class="accent-text">2026</span></span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> 대시보드
+                </button>
+                <button class="nav-btn" data-tab="schedule">
+                    <i class="fa-regular fa-calendar-days"></i> 경기 일정
+                </button>
+                <button class="nav-btn" data-tab="standings">
+                    <i class="fa-solid fa-list-ol"></i> 조별 순위
+                </button>
+                <button class="nav-btn" data-tab="compare">
+                    <i class="fa-solid fa-scale-balanced"></i> 전력 분석
+                </button>
+            </nav>
+            <div class="current-date">
+                <i class="fa-solid fa-clock"></i> 2026. 06. 15
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        
+        <!-- 1. DASHBOARD TAB -->
+        <section id="dashboard" class="tab-content active">
+            <!-- Hero Section -->
+            <div class="hero-card">
+                <div class="hero-info">
+                    <span class="badge">LIVE NOW</span>
+                    <h1>2026 FIFA 북중미 월드컵</h1>
+                    <p>48개국 역사상 최대 규모의 월드컵! 캐나다, 멕시코, 미국 공동 개최로 펼쳐지는 뜨거운 승부의 세계를 실시간 데이터로 만나보세요.</p>
+                    <div class="hero-stats">
+                        <div class="hero-stat-item">
+                            <span class="stat-val">48</span>
+                            <span class="stat-lbl">참가국</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="stat-val">12</span>
+                            <span class="stat-lbl">조</span>
+                        </div>
+                        <div class="hero-stat-item">
+                            <span class="stat-val">104</span>
+                            <span class="stat-lbl">총 경기수</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="trophy-glow-wrapper">
+                        <i class="fa-solid fa-trophy main-trophy"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Today/Recent Match Panel -->
+                <div class="card col-span-2">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-play text-accent"></i> 실시간 및 최근 경기 결과</h2>
+                        <span class="header-desc">6월 11일 ~ 6월 15일 경기 결과</span>
+                    </div>
+                    <div class="match-list" id="recent-matches-list">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Live Standings Overview -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-fire text-accent"></i> 주요 관심 팀 현황</h2>
+                        <span class="header-desc">주목할 만한 팀들의 성적</span>
+                    </div>
+                    <div class="featured-teams-list" id="featured-teams-list">
+                        <!-- Loaded dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Panel -->
+            <div class="card ai-card">
+                <div class="ai-header">
+                    <div class="ai-logo">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>Antigravity AI 분석</span>
+                    </div>
+                    <span class="ai-badge">REAL-TIME INSIGHT</span>
+                </div>
+                <div class="ai-body">
+                    <p><strong>[월드컵 초반 판세 분석]</strong> 대한민국은 난적 체코를 2:1로 꺾으며 16강 진출에 청신호를 켰습니다. 한편 네덜란드와 일본의 명승부는 2:2 무승부로 끝났으며, 브라질과 벨기에는 각각 모로코와 이집트를 상대로 압도적인 전력을 뽐내며 3:0 완승을 기록했습니다. 48개국으로 확대된 이번 월드컵은 초반부터 언더독들의 돌풍과 전통 강호들의 수성이 치열하게 부딪히고 있습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SCHEDULE TAB -->
+        <section id="schedule" class="tab-content">
+            <div class="filter-bar">
+                <div class="filter-title">
+                    <h2><i class="fa-regular fa-calendar-days"></i> 경기 일정 및 결과</h2>
+                </div>
+                <div class="filters">
+                    <select id="schedule-date-filter" class="custom-select">
+                        <option value="all">모든 날짜</option>
+                        <option value="2026-06-11">6월 11일 (목)</option>
+                        <option value="2026-06-12">6월 12일 (금)</option>
+                        <option value="2026-06-13">6월 13일 (토)</option>
+                        <option value="2026-06-14">6월 14일 (일)</option>
+                        <option value="2026-06-15">6월 15일 (화)</option>
+                        <option value="future">향후 주요 경기</option>
+                    </select>
+                    <select id="schedule-group-filter" class="custom-select">
+                        <option value="all">모든 조</option>
+                        <option value="A">Group A</option>
+                        <option value="B">Group B</option>
+                        <option value="C">Group C</option>
+                        <option value="D">Group D</option>
+                        <option value="E">Group E</option>
+                        <option value="F">Group F</option>
+                        <option value="G">Group G</option>
+                        <option value="H">Group H</option>
+                        <option value="I">Group I</option>
+                        <option value="J">Group J</option>
+                        <option value="K">Group K</option>
+                        <option value="L">Group L</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="schedule-table-wrapper">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>시간 / 상태</th>
+                                <th>구분</th>
+                                <th class="text-right">팀 1</th>
+                                <th class="text-center">스코어</th>
+                                <th class="text-left">팀 2</th>
+                                <th>경기장 / 장소</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-tbody">
+                            <!-- Loaded dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STANDINGS TAB -->
+        <section id="standings" class="tab-content">
+            <div class="tab-title-section">
+                <h2><i class="fa-solid fa-list-ol"></i> 조별 실시간 순위</h2>
+                <p>각 조 상위 2개 팀 및 성적이 좋은 3위 중 8개 팀이 32강 토너먼트에 진출합니다.</p>
+            </div>
+
+            <!-- Group Selector Grid -->
+            <div class="group-grid" id="groups-container">
+                <!-- Loaded dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- 4. TEAM COMPARE TAB -->
+        <section id="compare" class="tab-content">
+            <div class="tab-title-section">
+                <h2><i class="fa-solid fa-scale-balanced"></i> 객관적 팀 전력 분석 & 시뮬레이터</h2>
+                <p>FIFA 공식 랭킹 및 세부 데이터를 기반으로 두 팀의 전력을 시각적으로 비교하고, 경기 시뮬레이션을 실행해 보세요.</p>
+            </div>
+
+            <div class="compare-container">
+                <!-- Team Selector Panel -->
+                <div class="compare-selector-card">
+                    <!-- Team 1 Selector -->
+                    <div class="selector-box">
+                        <label for="team1-select">팀 1 선택</label>
+                        <select id="team1-select" class="custom-select team-select-input">
+                            <!-- Loaded dynamically -->
+                        </select>
+                        <div class="selected-team-flag" id="team1-flag-display">
+                            <!-- SVG Flag or Icon -->
+                        </div>
+                    </div>
+
+                    <div class="vs-divider">VS</div>
+
+                    <!-- Team 2 Selector -->
+                    <div class="selector-box">
+                        <label for="team2-select">팀 2 선택</label>
+                        <select id="team2-select" class="custom-select team-select-input">
+                            <!-- Loaded dynamically -->
+                        </select>
+                        <div class="selected-team-flag" id="team2-flag-display">
+                            <!-- SVG Flag or Icon -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual H2H Stats Card -->
+                <div class="compare-display-grid">
+                    <!-- Stats Comparison List -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-bar text-accent"></i> 능력치 및 프로필 비교</h3>
+                        </div>
+                        <div class="stats-compare-list" id="stats-compare-list">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Radar Chart (SVG Based) -->
+                    <div class="card radar-card-wrapper">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-radar text-accent"></i> 전력 균형 (Radar Chart)</h3>
+                        </div>
+                        <div class="radar-chart-container" id="radar-chart-container">
+                            <!-- SVG Radar Chart rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation & Prediction Panel -->
+                <div class="card prediction-card">
+                    <div class="card-header text-center">
+                        <h2><i class="fa-solid fa-laptop-code text-accent"></i> AI 경기 시뮬레이터</h2>
+                        <p class="header-desc">공격/수비 계수, 역사적 상대 전적, 최근 모멘텀을 반영한 승률 예측</p>
+                    </div>
+                    <div class="prediction-body">
+                        <div class="win-prob-bar-wrapper">
+                            <div class="win-prob-labels">
+                                <span id="team1-prob-name" class="team-name-lbl">팀 1</span>
+                                <span class="draw-lbl">무승부</span>
+                                <span id="team2-prob-name" class="team-name-lbl">팀 2</span>
+                            </div>
+                            <div class="win-prob-bar">
+                                <div class="prob-segment team1-segment" style="width: 40%">40%</div>
+                                <div class="prob-segment draw-segment" style="width: 20%">20%</div>
+                                <div class="prob-segment team2-segment" style="width: 40%">40%</div>
+                            </div>
+                        </div>
+
+                        <div class="sim-action-area">
+                            <button class="btn btn-primary" id="btn-simulate">
+                                <i class="fa-solid fa-gamepad"></i> 가상 경기 실행하기
+                            </button>
+                        </div>
+
+                        <div class="sim-result-panel hidden" id="sim-result-panel">
+                            <div class="sim-score-board">
+                                <div class="scoreboard-team">
+                                    <span class="scoreboard-name" id="sim-t1-name">팀 1</span>
+                                    <span class="scoreboard-score" id="sim-t1-score">0</span>
+                                </div>
+                                <div class="scoreboard-vs">FT</div>
+                                <div class="scoreboard-team">
+                                    <span class="scoreboard-score" id="sim-t2-score">0</span>
+                                    <span class="scoreboard-name" id="sim-t2-name">팀 2</span>
+                                </div>
+                            </div>
+                            <div class="sim-match-story" id="sim-match-story">
+                                <!-- Generated story -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 FIFA World Cup Analytics Platform. Built by Antigravity AI.</p>
+        <p class="footer-note">본 서비스의 데이터는 2026년 6월 15일 기준 실시간 데이터 및 객관적인 예측 모델을 바탕으로 계산되었습니다.</p>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
